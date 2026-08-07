@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { loadPhoto } from '../utils/imageDb';
 
-export function MaterialPhoto({ id, alt, className }) {
+export function MaterialPhoto({ id, alt, className, version }) {
   const [url, setUrl] = useState(null);
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export function MaterialPhoto({ id, alt, className }) {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [id]);
+  }, [id, version]);
 
   if (!url) return <div className={`${className ?? ''} photo-placeholder`} aria-hidden="true" />;
   return <img src={url} alt={alt} className={className} />;

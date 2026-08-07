@@ -24,7 +24,7 @@ function saveMaterials(materials) {
 export function useMaterials() {
   const [materials, setMaterials] = useState(loadMaterials);
 
-  const addMaterial = useCallback(async ({ categoryId, unitName, isTestRange, testDate, blob }) => {
+  const addMaterial = useCallback(async ({ categoryId, unitName, isTestRange, testDate, examId, blob }) => {
     const id = crypto.randomUUID();
     await savePhoto(id, blob);
     const record = {
@@ -33,6 +33,7 @@ export function useMaterials() {
       unitName: unitName.trim(),
       isTestRange: !!isTestRange,
       testDate: testDate || null,
+      examId: examId || null,
       createdAt: Date.now(),
     };
     setMaterials((prev) => {
@@ -51,6 +52,16 @@ export function useMaterials() {
     });
   }, []);
 
+  // 写真を差し替える。photoVersion を更新し、MaterialPhoto に再読み込みさせる。
+  const updateMaterialPhoto = useCallback(async (id, blob) => {
+    await savePhoto(id, blob);
+    setMaterials((prev) => {
+      const next = prev.map((m) => (m.id === id ? { ...m, photoVersion: Date.now() } : m));
+      saveMaterials(next);
+      return next;
+    });
+  }, []);
+
   const removeMaterial = useCallback((id) => {
     deletePhoto(id);
     setMaterials((prev) => {
@@ -60,5 +71,5 @@ export function useMaterials() {
     });
   }, []);
 
-  return { materials, addMaterial, updateMaterial, removeMaterial };
+  return { materials, addMaterial, updateMaterial, updateMaterialPhoto, removeMaterial };
 }

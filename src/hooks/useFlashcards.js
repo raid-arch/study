@@ -54,9 +54,12 @@ export function useFlashcards() {
 
   const addCard = useCallback((deckId, front, back) => {
     if (!front.trim() || !back.trim()) return;
+    // ID は setState の更新関数の外で1回だけ生成する。更新関数の中で生成すると、
+    // StrictModeの二重呼び出しで呼び出しごとに違うIDが作られ、画面の状態と保存内容がズレてしまう。
+    const id = crypto.randomUUID();
     setCards((prev) => {
       const next = [...prev, {
-        id: crypto.randomUUID(),
+        id,
         deckId,
         front: front.trim(),
         back: back.trim(),

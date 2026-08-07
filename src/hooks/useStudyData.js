@@ -41,6 +41,7 @@ export function useStudyData() {
     totalPoints: data.totalPoints,
     todayCompleted: todayRecord.completed,
     pointsPerSession: POINTS_PER_SESSION,
+    records: data.records,
     completeSession,
     adjustDailyGoal,
   };

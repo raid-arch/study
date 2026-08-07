@@ -532,6 +532,271 @@
   object-fit: cover;
 }
 
+/* --- Calendar --- */
+
+.calendar-summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calendar-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.calendar-summary-date {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.calendar-summary-streak {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--coral, #c24a32);
+}
+
+.calendar-summary-test {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.calendar-mode-toggle {
+  display: flex;
+  gap: 7px;
+}
+
+.calendar-strip-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.calendar-strip {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.calendar-strip-week {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calendar-strip-day {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 4px;
+  border: none;
+  background: var(--color-border);
+  cursor: pointer;
+}
+
+.calendar-strip-day:disabled {
+  visibility: hidden;
+  cursor: default;
+}
+
+.calendar-strip-day--level-1 {
+  background: color-mix(in srgb, var(--color-accent) 25%, var(--color-surface));
+}
+
+.calendar-strip-day--level-2 {
+  background: color-mix(in srgb, var(--color-accent) 55%, var(--color-surface));
+}
+
+.calendar-strip-day--level-3 {
+  background: var(--color-accent);
+}
+
+.calendar-strip-day--today {
+  outline: 1.5px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.calendar-strip-day--selected {
+  outline: 1.5px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.calendar-month-label {
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  padding-bottom: 4px;
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-day--empty {
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.calendar-day--level-1 {
+  background: color-mix(in srgb, var(--color-accent) 25%, var(--color-surface));
+}
+
+.calendar-day--level-2 {
+  background: color-mix(in srgb, var(--color-accent) 55%, var(--color-surface));
+}
+
+.calendar-day--level-3 {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.calendar-day--today {
+  border-color: var(--color-primary);
+  border-width: 1.5px;
+}
+
+.calendar-day--selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.calendar-day--exam-period {
+  box-shadow: inset 0 -3px 0 var(--coral, #c24a32);
+}
+
+.calendar-day-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--coral, #c24a32);
+}
+
+.calendar-detail {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calendar-detail-title {
+  margin: 0;
+  font-size: 15px;
+}
+
+.calendar-detail-line {
+  margin: 0;
+  font-size: 14px;
+}
+
+.calendar-detail-muted {
+  color: var(--color-text-muted);
+}
+
+.calendar-detail-exam {
+  color: var(--coral, #c24a32);
+  font-weight: 600;
+}
+
+.calendar-detail-tests {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.exam-type-toggle {
+  display: flex;
+  gap: 7px;
+}
+
+/* --- Exam group (mock test entry) --- */
+
+.exam-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-group-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.exam-group-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.exam-group-name {
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exam-group-type-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.exam-group-meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
 /* --- Materials grid / card / detail --- */
 
 .material-grid {

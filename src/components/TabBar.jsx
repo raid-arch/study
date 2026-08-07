@@ -2,6 +2,7 @@ const TABS = [
   { id: 'timer', label: 'タイマー', icon: '⏱' },
   { id: 'materials', label: '教材ライブラリ', icon: '📚' },
   { id: 'flashcards', label: '単語帳', icon: '🗂' },
+  { id: 'calendar', label: 'カレンダー', icon: '📅' },
 ];
 
 export function TabBar({ active, onChange }) {
